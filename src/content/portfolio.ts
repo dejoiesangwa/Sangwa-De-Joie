@@ -74,6 +74,7 @@ export const portfolio = {
   education: [
     { period: '2025 — Present', title: 'Adventist University of Central Africa', detail: "Bachelor's Degree in Software Engineering\nDepartment of Software Engineering", status: 'Currently studying' },
     { period: '2025', title: 'Groupe Scolaire Mater Dei', detail: 'Completed secondary education.' },
+     { period: '2030 — Present', title: 'ALU', detail: "Bachelor's Degree in CYBERSECURITY\nDepartment of IT", status: 'FINISHED' },
   ] satisfies TimelineEntry[],
   // Add work history here later. The Experience section appears automatically.
   // Example: { period: '2027 — Present', title: 'Company — Role', detail: 'What you did and achieved.' }
