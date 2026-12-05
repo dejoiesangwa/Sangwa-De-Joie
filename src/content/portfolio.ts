@@ -60,7 +60,7 @@ export const portfolio = {
   projects: [
     { title: 'Accubook', summary: 'A proposed unified workspace for small and medium-sized businesses to coordinate operations and make better decisions.', features: ['Inventory, sales & purchasing', 'Financial reporting', 'Customer & supplier records', 'Business analytics'], technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL'], status: 'Planned', mark: 'IB' },
     { title: 'community issue reporter', summary: 'A Community Issue Reporting System that enables citizens to report local problems and allows authorities to manage, track, and resolve reported issues efficiently.',features: ['Community issue reporting','Issue categorization and location tracking','Issue assignment to responsible authorities','Issue status tracking (Pending, In Progress, Resolved)','Issue resolution and feedback'],technologies: ['Java','Spring Boot','React','PostgreSQL'],status: 'Planned',mark: 'AB'}
-
+ ],
   skillGroups: [
     { title: 'Backend development', primary: true, skills: [['Java', 85], ['Spring Boot', 80], ['RESTful APIs', 80], ['JPA / Hibernate', 70], ['Spring Security', 65]] },
     { title: 'Frontend development', primary: true, skills: [['HTML5', 80], ['JavaScript', 75], ['CSS3', 75], ['Tailwind CSS', 70], ['React.js', 65]] },
