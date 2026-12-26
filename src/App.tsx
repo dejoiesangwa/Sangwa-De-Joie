@@ -1,8 +1,7 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import {
   ArrowDown,
   BriefcaseBusiness,
-  Check,
   ChevronDown,
   CodeXml,
   ContactRound,
@@ -48,44 +47,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           aria-controls={detailsId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? 'Hide project scope' : 'View project scope'}
+          {open ? 'Hide project scope' : 'View planned project scope'}
           <ChevronDown size={16} className={open ? 'rotate' : ''} />
         </button>
         <div id={detailsId} className={`project-details ${open ? 'open' : ''}`}>
           <ul>
-            {project.features.map((feature) => <li key={feature}><Check size={14} />{feature}</li>)}
+            {project.features.map((feature) => <li key={feature}>{feature}</li>)}
           </ul>
-          <p className="no-links">Repository and live demo will be added when the project is implemented.</p>
+          <p className="no-links">The features listed describe the intended scope.</p>
         </div>
       </div>
     </article>
-  )
-}
-
-function SkillBar({ name, value, developing }: { name: string; value: number; developing?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.disconnect()
-      }
-    }, { threshold: 0.35 })
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div className="skill" ref={ref}>
-      <div className="skill-label"><span>{name}</span><span>{value}%</span></div>
-      <div className={`skill-track ${developing ? 'developing' : ''}`} role="progressbar" aria-label={`${name} self-assessed proficiency`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
-        <span style={{ width: visible ? `${value}%` : 0 }} />
-      </div>
-    </div>
   )
 }
 
@@ -95,7 +67,7 @@ function App() {
   const { identity, contact, hero, about } = portfolio
   const nav = [
     ['About', 'about'],
-    ['What I do', 'services'],
+    ['Focus', 'services'],
     ['Work', 'work'],
     ['Skills', 'skills'],
     ['Education', 'education'],
@@ -162,10 +134,10 @@ function App() {
       <main id="top">
         <section className="hero section-pad">
           <div className="hero-copy">
-            <div className="eyebrow"><span>{identity.profession}</span><span>{identity.location}</span></div>
+            <div className="eyebrow"><span>{identity.location}</span></div>
             <h1>
               <span className="hero-greeting">{hero.greeting}</span>
-              <span className="hero-role"><em>{identity.profession}</em> {hero.headline}</span>
+              <span className="hero-role"><em>{identity.profession}</em></span>
             </h1>
             <p className="hero-intro">{hero.introduction}</p>
             <div className="hero-actions">
@@ -204,8 +176,8 @@ function App() {
 
         <section className="services section-pad" id="services">
           <div className="section-heading-row">
-            <div><SectionLabel>What I do</SectionLabel><h2>How I can help</h2></div>
-            <p>I focus on practical software that is clear, useful, and built around real needs.</p>
+            <div><SectionLabel>Technical interests</SectionLabel><h2>Areas of focus</h2></div>
+            <p>I am developing my skills in practical software for real-world needs.</p>
           </div>
           <div className="services-grid">
             {portfolio.services.map((service) => {
@@ -217,8 +189,8 @@ function App() {
 
         <section className="work section-pad" id="work">
           <div className="section-heading-row">
-            <div><SectionLabel>Selected concepts</SectionLabel><h2>Featured work</h2></div>
-            <p>Project concepts that reflect the systems I want to build. Each is clearly marked by its current status.</p>
+            <div><SectionLabel>Projects</SectionLabel><h2>Featured work</h2></div>
+            <p>My current project and a proposed system, with their status and planned scope.</p>
           </div>
           <div className="projects-grid">
             {portfolio.projects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} />)}
@@ -228,7 +200,7 @@ function App() {
         <section className="skills section-pad" id="skills">
           <div className="section-heading-row">
             <div><SectionLabel>Technical toolkit</SectionLabel><h2>Skills & capabilities</h2></div>
-            <p>Provisional self-assessments intended to communicate focus and familiarity—not verified proficiency measurements.</p>
+            <p>Technologies and tools I have worked with, together with skills I am currently developing.</p>
           </div>
           <div className="skills-grid">
             {portfolio.skillGroups.map((group) => (
@@ -237,7 +209,9 @@ function App() {
                   <h3>{group.title}</h3>
                   {!group.primary && <span>In development</span>}
                 </div>
-                {group.skills.map(([name, value]) => <SkillBar key={name} name={name} value={value} developing={!group.primary} />)}
+                <ul className="skill-list">
+                  {group.skills.map((name) => <li key={name}>{name}</li>)}
+                </ul>
               </article>
             ))}
           </div>

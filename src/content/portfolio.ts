@@ -5,7 +5,7 @@ export type Project = {
   summary: string
   features: string[]
   technologies: string[]
-  status: 'Planned' | 'In progress' | 'Completed'
+  status: 'Concept' | 'Planned' | 'In progress' | 'Completed'
   mark: string
 }
 
@@ -22,11 +22,11 @@ export type TimelineEntry = {
 export const portfolio = {
   identity: {
     fullName: 'Sangwa De Joie',
-    profession: 'Software Engineer',
+    profession: 'Software Engineering Student | Backend Developer',
     location: 'Kigali, Rwanda',
     portrait: portraitImage,
     portraitYear: '2026',
-    portraitCaption: 'Backend-focused full-stack developer with a practical engineering mindset.',
+    portraitCaption: 'Software Engineering student focused on backend development.',
   },
   contact: {
     email: 'sangwadejoie10@gmail.com',
@@ -39,8 +39,7 @@ export const portfolio = {
   },
   hero: {
     greeting: "Hi, I'm Sangwa De Joie.",
-    headline: 'building practical web applications and reliable backend systems.',
-    introduction: 'I turn real-world problems into useful, maintainable software. I work mainly with Java, Spring Boot, React, and modern web technologies, with a growing focus on reliable backend architecture.',
+    introduction: 'I am developing practical software engineering skills through Java, Spring Boot, React, and modern web technologies, with a particular interest in reliable backend systems.',
   },
   philosophy: 'Building practical solutions to real-world problems.',
   about: {
@@ -53,20 +52,20 @@ export const portfolio = {
     belief: 'I believe good software should be useful, maintainable, and designed around the problems it aims to solve.',
   },
   services: [
-    { icon: 'web', title: 'Web applications', description: 'I build responsive web experiences that connect clear interfaces with dependable application logic.' },
-    { icon: 'backend', title: 'Backend systems & APIs', description: 'I develop structured backend services and REST APIs using Java, Spring Boot, and relational databases.' },
-    { icon: 'business', title: 'Business software', description: 'I design practical systems for managing operations, records, workflows, and everyday business information.' },
+    { icon: 'web', title: 'Web applications', description: 'I practice building responsive web interfaces using React and modern frontend technologies.' },
+    { icon: 'backend', title: 'Backend systems & APIs', description: 'My technical interests include structured backend services and REST APIs using Java, Spring Boot, and relational databases.' },
+    { icon: 'business', title: 'Business software', description: 'I am interested in practical systems for managing operations, records, workflows, and everyday business information.' },
   ],
   projects: [
-    { title: 'Accubook', summary: 'A proposed unified workspace for small and medium-sized businesses to coordinate operations and make better decisions.', features: ['Inventory, sales & purchasing', 'Financial reporting', 'Customer & supplier records', 'Business analytics'], technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL'], status: 'In progress', mark: 'AB' },
-    { title: 'community issue reporter', summary: 'A Community Issue Reporting System that enables citizens to report local problems and allows authorities to manage, track, and resolve reported issues efficiently.',features: ['Community issue reporting','Issue categorization and location tracking','Issue assignment to responsible authorities','Issue status tracking (Pending, In Progress, Resolved)','Issue resolution and feedback'],technologies: ['Java','Spring Boot','React','PostgreSQL'],status: 'In progress',mark: 'CR'}
- ] satisfies Project[],
+    { title: 'Accubook', summary: 'I contributed to early backend development for an in-progress workspace intended to help small and medium-sized businesses coordinate daily operations and organize business information.', features: ['Inventory, sales & purchasing', 'Financial reporting', 'Customer & supplier records', 'Business analytics'], technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL'], status: 'In progress', mark: 'AB' },
+    { title: 'Community Issue Reporting System', summary: 'A proposed system to enable citizens to report local problems and help authorities manage, track, and resolve reported issues.', features: ['Community issue reporting', 'Issue categorization and location tracking', 'Issue assignment to responsible authorities', 'Issue status tracking (Pending, In Progress, Resolved)', 'Issue resolution and feedback'], technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL'], status: 'Concept', mark: 'CR' },
+  ] satisfies Project[],
   skillGroups: [
-    { title: 'Backend development', primary: true, skills: [['Java', 85], ['Spring Boot', 80], ['RESTful APIs', 80], ['JPA / Hibernate', 70], ['Spring Security', 65]] },
-    { title: 'Frontend development', primary: true, skills: [['HTML5', 80], ['JavaScript', 75], ['CSS3', 75], ['Tailwind CSS', 70], ['React.js', 65]] },
-    { title: 'Data & databases', primary: true, skills: [['MySQL', 75], ['SQL', 75], ['PostgreSQL', 70], ['Oracle Database', 60]] },
-    { title: 'Tools & workflow', primary: true, skills: [['GitHub', 85], ['IntelliJ IDEA', 85], ['Git', 80], ['Postman', 80], ['VS Code', 80], ['Oracle SQL Developer', 65], ['Figma', 45]] },
-    { title: 'Developing skills', primary: false, skills: [['Software Testing', 50], ['Docker', 40], ['Supabase', 35], ['CI/CD', 35], ['Node.js', 35], ['Express.js', 30], ['MongoDB', 30], ['AWS', 30], ['Firebase', 30]] },
+    { title: 'Backend development', primary: true, skills: ['Java', 'Spring Boot', 'RESTful APIs', 'JPA / Hibernate', 'Spring Security'] },
+    { title: 'Frontend development', primary: true, skills: ['HTML5', 'JavaScript', 'CSS3', 'Tailwind CSS', 'React.js'] },
+    { title: 'Data & databases', primary: true, skills: ['MySQL', 'SQL', 'PostgreSQL', 'Oracle Database'] },
+    { title: 'Tools & workflow', primary: true, skills: ['GitHub', 'IntelliJ IDEA', 'Git', 'Postman', 'VS Code', 'Oracle SQL Developer', 'Figma'] },
+    { title: 'Developing skills', primary: false, skills: ['Software testing', 'Docker', 'Supabase', 'CI/CD', 'Node.js', 'Express.js', 'MongoDB', 'AWS', 'Firebase'] },
   ] as const,
   education: [
     { period: '2025 — Present', title: 'Adventist University of Central Africa', detail: "Bachelor's Degree in Software Engineering\nDepartment of Software Engineering", status: 'Currently studying' },
