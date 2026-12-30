@@ -1,4 +1,6 @@
 import portraitImage from '../assets/sangwa-de-joie.jpeg'
+import cloudComputingCertificate from '../assets/certificates/ibm-cloud-computing-fundamentals.pdf?url'
+import cloudComputingPreview from '../assets/certificates/ibm-cloud-computing-fundamentals.png'
 
 export type Project = {
   title: string
@@ -16,9 +18,18 @@ export type TimelineEntry = {
   status?: string
 }
 
+export type Certificate = {
+  title: string
+  issuer: string
+  issued: string
+  preview: string
+  pdf: string
+  verificationUrl: string
+}
+
 // EDIT THIS FILE to update the portfolio. The UI reads its content from here.
 // Add another object to any list to create another card, project, skill group,
-// education item, or experience item. Keep image files in src/assets.
+// education item, certificate, or experience item. Keep image files in src/assets.
 export const portfolio = {
   identity: {
     fullName: 'Sangwa De Joie',
@@ -71,6 +82,16 @@ export const portfolio = {
     { period: '2025 — Present', title: 'Adventist University of Central Africa', detail: "Bachelor's Degree in Software Engineering\nDepartment of Software Engineering", status: 'Currently studying' },
     { period: '2025', title: 'Groupe Scolaire Mater Dei', detail: 'Completed secondary education.' },
   ] satisfies TimelineEntry[],
+  certificates: [
+    {
+      title: 'Cloud Computing Fundamentals',
+      issuer: 'IBM SkillsBuild',
+      issued: 'December 30, 2026',
+      preview: cloudComputingPreview,
+      pdf: cloudComputingCertificate,
+      verificationUrl: 'https://www.credly.com/badges/f9cf7bf5-bc2f-4ae7-9052-e088e791f5b4',
+    },
+  ] satisfies Certificate[],
   // Add work history here later. The Experience section appears automatically.
   // Example: { period: '2027 — Present', title: 'Company — Role', detail: 'What you did and achieved.' }
   experience: [] as TimelineEntry[],

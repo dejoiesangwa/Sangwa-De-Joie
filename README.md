@@ -7,7 +7,7 @@ Most future portfolio updates belong in:
 `src/content/portfolio.ts`
 
 That file contains the name, profession, contact details, biography, services,
-projects, skills, education, work experience, learning list, and contact text.
+projects, skills, education, certificates, work experience, learning list, and contact text.
 You normally do not need to edit `App.tsx` or the CSS.
 
 ### Add a project
@@ -27,6 +27,13 @@ Add an object inside `portfolio.education`:
   status: 'Currently studying', // optional
 }
 ```
+
+### Add a certificate
+
+Place the certificate PDF and its preview image in `src/assets/certificates`.
+Import both files at the top of `src/content/portfolio.ts` (use `?url` for the PDF),
+then add an object to `portfolio.certificates` with the title, issuer, issue date,
+preview, PDF and verification URL. The section and its navigation link appear automatically.
 
 ### Add work experience
 

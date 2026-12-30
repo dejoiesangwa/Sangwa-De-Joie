@@ -5,6 +5,8 @@ import {
   ChevronDown,
   CodeXml,
   ContactRound,
+  ExternalLink,
+  FileText,
   Globe2,
   GraduationCap,
   Mail,
@@ -71,6 +73,7 @@ function App() {
     ['Work', 'work'],
     ['Skills', 'skills'],
     ['Education', 'education'],
+    ...(portfolio.certificates.length ? [['Certificates', 'certificates']] : []),
     ...(portfolio.experience.length ? [['Experience', 'experience']] : []),
     ['Contact', 'contact'],
   ]
@@ -237,6 +240,30 @@ function App() {
             </div>
           </div>
         </section>
+
+        {portfolio.certificates.length > 0 && (
+          <section className="certificates section-pad" id="certificates" aria-labelledby="certificates-title">
+            <h2 id="certificates-title">Certificates</h2>
+            <div className="certificates-grid">
+              {portfolio.certificates.map((certificate) => (
+                <article className="certificate-card" key={`${certificate.issuer}-${certificate.title}`}>
+                  <div className="certificate-preview">
+                    <img src={certificate.preview} alt={`${certificate.title} certificate from ${certificate.issuer}`} loading="lazy" />
+                  </div>
+                  <div className="certificate-info">
+                    <p className="certificate-issuer">{certificate.issuer}</p>
+                    <h3>{certificate.title}</h3>
+                    <p className="certificate-date">Issued {certificate.issued}</p>
+                    <div className="certificate-actions">
+                      <a href={certificate.pdf} target="_blank" rel="noreferrer"><FileText size={16} aria-hidden="true" /> View certificate (PDF)</a>
+                      <a href={certificate.verificationUrl} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" /> Verify credential</a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {portfolio.experience.length > 0 && (
           <section className="education section-pad" id="experience">
